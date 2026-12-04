@@ -31,6 +31,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://sabretek.ltd/quantum-nexus/</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://sabretek.ltd/diseases/</loc>
     <lastmod>2026-11-20</lastmod>
     <changefreq>monthly</changefreq>
@@ -188,7 +194,4 @@
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
-  <url><loc>https://sabretek.ltd/qeynos/</loc></url>
-  <url><loc>https://sabretek.ltd/verify/</loc></url>
-  <url><loc>https://sabretek.ltd/privacy/</loc></url>
 </urlset>
