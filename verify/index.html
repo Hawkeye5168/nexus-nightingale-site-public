@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Verify a Sabre-Tek release yourself | Sabre-Tek</title>
+<meta name="description" content="Download the verification kit, run two commands, and confirm for yourself that the release is what it claims to be and existed when it says it did. No trust required.">
+<link rel="canonical" href="https://sabretek.ltd/verify/">
+<meta name="theme-color" content="#173F5F">
+<link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/assets/favicon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<style>
+:root{--navy:#173F5F;--navy-deep:#0E2A40;--steel:#41789B;--cerulean:#76B5C5;--cyan:#A9CFD9;--slate:#D1D9E0;--offwhite:#F3F7F9;--white:#fff;--warning:#E0A94B}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{font-family:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;color:var(--navy);background:var(--offwhite);line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:var(--cerulean);text-decoration:none}a:hover{text-decoration:underline}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:14px 40px;background:rgba(243,247,249,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--slate)}
+nav .brand{display:flex;align-items:center;gap:12px;font-weight:700;letter-spacing:1px}nav .brand img{height:40px;width:40px;border-radius:50%;object-fit:cover}nav .brand b{color:var(--navy)}nav .brand i{font-style:normal;color:var(--steel)}
+nav .links{display:flex;gap:18px;font-size:13px}nav .links a{color:var(--navy);font-weight:600}nav .links a.here{color:var(--steel)}
+header.hero{min-height:46vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:150px 24px 58px;background:linear-gradient(180deg,var(--offwhite),#E7EEF2);position:relative;overflow:hidden}
+header.hero:before{content:"";position:absolute;inset:0;background-image:url('/assets/art/net-1crn.svg');background-repeat:no-repeat;background-size:520px;background-position:left -160px top -120px;opacity:.55;pointer-events:none}
+header.hero:after{content:"";position:absolute;inset:0;background-image:url('/assets/art/net-1m17.svg');background-repeat:no-repeat;background-size:540px;background-position:right -180px bottom -160px;opacity:.45;pointer-events:none}
+header.hero .inner{position:relative;z-index:1;max-width:900px}.kicker{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--steel);font-weight:700;margin-bottom:18px}
+h1{font-size:clamp(34px,5vw,58px);line-height:1.08;font-weight:800;letter-spacing:-.02em;margin-bottom:18px}header.hero p{font-size:19px;color:var(--steel);max-width:780px;margin:0 auto}
+main{max-width:1050px;margin:0 auto;padding:20px 24px 76px}
+.scope{background:var(--white);border-left:4px solid var(--warning);padding:16px 18px;margin:0 0 30px;color:var(--steel);font-size:14px;border-radius:0 8px 8px 0;box-shadow:0 4px 18px rgba(23,63,95,.05)}.scope b{color:var(--navy)}
+.outcome{background:var(--white);border:1px solid var(--slate);border-radius:12px;padding:28px;margin:22px 0;box-shadow:0 6px 20px rgba(23,63,95,.05)}
+.outcome h2{font-size:27px;line-height:1.2;margin-bottom:10px}.outcome h3{font-size:18px;line-height:1.25;margin:20px 0 6px}.outcome p{font-size:15.5px;color:#3f647d;margin-bottom:11px}.outcome ul,.outcome ol{margin:8px 0 12px 22px;font-size:15px;color:#3f647d}.outcome li{margin:5px 0}
+.method-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin:18px 0 4px}
+.method-card{background:var(--white);border:1px solid var(--slate);border-radius:12px;padding:22px;box-shadow:0 6px 20px rgba(23,63,95,.05)}
+.method-card .n{font-size:11px;letter-spacing:1.3px;text-transform:uppercase;color:var(--steel);font-weight:700;margin-bottom:7px}.method-card h3{font-size:19px;line-height:1.25;margin-bottom:7px}.method-card p{font-size:14.5px;color:#3f647d;margin-bottom:0}
+.table-wrap{width:100%;overflow-x:auto;margin:14px 0 18px;border:1px solid var(--slate);border-radius:8px}
+.data-table{width:100%;border-collapse:collapse;font-size:13px;line-height:1.35;background:#fff}
+.data-table th{background:var(--navy);color:#fff;text-align:left;padding:9px 10px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+.data-table td{padding:9px 10px;border-bottom:1px solid var(--slate);vertical-align:top;color:#2f536b}
+.data-table tr:last-child td{border-bottom:0}.data-table td strong{color:var(--navy)}
+.note{background:#FFF8E8;border:1px solid #E9D6A6;border-radius:10px;padding:16px 18px;color:#6b5520;font-size:14px;margin:20px 0}
+.quote{border-left:4px solid var(--cerulean);padding:4px 0 4px 18px;margin:18px 0;color:var(--navy);font-size:17px;font-weight:600}
+footer{background:var(--navy-deep);color:var(--slate);padding:52px 40px 34px}footer .fwrap{max-width:1050px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr;gap:36px}footer h4{color:var(--white);margin-bottom:12px;font-size:15px}footer p{font-size:13.5px;margin-bottom:8px}footer a{color:var(--cyan)}footer .legal{border-top:1px solid rgba(169,207,217,.2);margin-top:34px;padding-top:18px;text-align:center;font-size:12.5px;max-width:1050px;margin-left:auto;margin-right:auto}
+@media(max-width:820px){nav{padding:14px 20px}nav .links{display:none}header.hero{padding:120px 20px 44px}main{padding:16px 18px 56px}.method-grid{grid-template-columns:1fr}footer{padding:40px 20px 28px}footer .fwrap{grid-template-columns:1fr}}
+
+.mobile-menu{display:none;}
+@media(max-width:820px){
+  nav{gap:10px;}
+  nav .links{display:none;}
+  .mobile-menu{display:block;margin-left:auto;max-width:46vw;padding:8px 26px 8px 10px;border:1px solid #D1D9E0;border-radius:8px;background:#fff;color:#173F5F;font:600 13px Arial,Helvetica,sans-serif;line-height:1.2;}
+}
+@media(max-width:820px){
+  table.src{display:block;width:100%;overflow-x:auto;}
+}
+@media(max-width:420px){
+  nav{padding:12px 16px;}
+  nav .brand{gap:8px;}
+  nav .brand img{height:34px;width:34px;}
+  nav .brand span{font-size:13px;letter-spacing:0.4px;}
+  nav .brand span i{display:none;}
+  .mobile-menu{flex:0 1 128px;max-width:128px;font-size:12px;padding:8px 22px 8px 8px;}
+}
+@media(max-width:360px){
+  .mobile-menu{max-width:105px;}
+  nav .brand span{font-size:12px;}
+}
+</style>
+</head>
+<body>
+<nav>
+  <a class="brand" href="/" style="text-decoration:none">
+    <img src="/assets/logo-512.jpg" width="40" height="40" alt="NEXUS NIGHTINGALE">
+    <span><b>NEXUS</b> <i>NIGHTINGALE</i></span>
+  </a>
+  <select class="mobile-menu" aria-label="Site menu" onchange="if(this.value) location.href=this.value;">
+<option value="">Menu</option>
+<option value="/">Home</option>
+<option value="/pipeline/">Pipeline</option>
+<option value="/method/">Method</option>
+<option value="/foundations/">Foundations</option>
+<option value="/assurance/">Assurance</option>
+<option value="/folding/">Fold Explorer</option>
+<option value="/diseases/">Diseases</option>
+<option value="/work/dossier-2-0-2026-11-08/">Dossier 2.0</option>
+<option value="/research-exchange/">Research Exchange</option>
+<option value="/qeynos/">QEYNOS</option>
+  <option value="/verify/">Verify</option>
+  <option value="/course/">Course</option>
+<option value="/#contact">Contact</option>
+</select>
+<div class="links">
+    <a href="/">Home</a>
+    <a href="/pipeline/">Pipeline</a>
+    <a href="/diseases/">Diseases</a>
+    <a href="/work/dossier-2-0-2026-11-08/">Dossier 2.0</a>
+    <a href="/method/">Method</a>
+    <a href="/foundations/">Foundations</a>
+    <a href="/assurance/">Assurance</a>
+      <a href="/qeynos/">QEYNOS</a>
+      <a href="/verify/" class="here">Verify</a>
+    <a href="/course/">Course</a>
+    <a href="/#contact">Contact</a>
+  </div>
+</nav>
+<header class="hero">
+  <div class="inner">
+    <div class="kicker">Sabre-Tek · Verification</div>
+    <h1>Check our work</h1>
+    <p>Nothing on this page asks you to trust us. Download the kit, run two commands, and confirm for yourself that the release is what it claims to be and existed when it says it did.</p>
+  </div>
+</header>
+
+<main>
+  <div class="scope"><b>Demonstration release.</b> The kit below contains a sample release over deliberately dull files. It contains no product source, no client data and nothing commercially sensitive. It exists so you can test the instrument.</div>
+
+  <article class="outcome">
+    <h2>What you are checking</h2>
+    <p>Three independent claims. Each can fail without the others failing, which is the point.</p>
+    <p><b>Content.</b> Every file is hashed and bound into one root. Your machine recomputes it. If a single byte moved, the root changes and verification fails.</p>
+    <p><b>Attribution.</b> The root carries a signature from a named public key. The kit includes that key and its fingerprint, so you can confirm it is the key you were told about through a channel you trust.</p>
+    <p><b>Time.</b> An external authority timestamped the release. The kit includes the token and the authority's certificate, so you verify it against the authority rather than against us.</p>
+  </article>
+
+  <article class="outcome">
+    <h2>Run it</h2>
+    <p>Unzip the kit and run this from inside the folder:</p>
+    <pre><code>release_check.exe verify --root RELEASE_ROOT.json --pub-key release.pub.hex --revocations REVOCATIONS.json
+release_check.exe anchor-verify --anchor ANCHOR.json --tsa-ca freetsa_cacert.pem</code></pre>
+    <p>Expected output:</p>
+    <pre><code>RESULT  PASS — nothing in this release has changed since the root was written.
+RESULT  PASS — the authority vouches this payload existed at 4 December 2026, 15:18:37 GMT.</code></pre>
+    <p>Then break it. Open the notice file inside the kit, add a single character, save, and run the first command again. It should report <code>FAIL — this release is not the one the root describes.</code> That failure is the product.</p>
+  </article>
+
+  <article class="outcome">
+    <h2>What this does not prove</h2>
+    <p>It does not prove the software is correct, secure or suitable for your purpose. It does not prove the key holder was authorised to sign — check the revocation register, which the verifier consults before trusting any signature. And a valid signature from a retired key is refused deliberately.</p>
+    <p>The Bitcoin timestamp in the kit is <b>pending</b> until a block commits it. We record it as pending rather than presenting it as confirmed.</p>
+  </article>
+
+  <article class="outcome">
+    <h2>Download</h2>
+    <p><a href="/verify/sabretek-verify-kit.zip"><b>Verification kit (352 KB)</b></a> — the release, the public key, the revocation register, the timestamp token, the authority's certificate and the verifier.</p>
+    <p>The release root it checks is:</p>
+    <pre><code>722095cad6a552abec0725792e812fcbdc21cd7c2714455100490e97f413744c
+3d3020c1096d2c698e2bb769f699cf5ffe8aea5fe4495fe28ce51a9a99700823</code></pre>
+    <p>If the root your verifier recomputes differs from that string, the release has changed and you should not trust it. You do not need to contact us to establish which of the two happened.</p>
+  </article>
+</main>
+<footer>
+  <div class="fwrap">
+    <div>
+      <h4>NEXUS NIGHTINGALE</h4>
+      <p>A sovereign therapeutic pipeline — protein folding, molecule design and an evidence chain, producing source-linked research dossiers.</p>
+      <p>A Sabre-Tek Limited program.</p>
+    </div>
+    <div>
+      <h4>Explore</h4>
+      <p><a href="/">Home</a> · <a href="/pipeline/">Pipeline</a></p>
+      <p><a href="/diseases/">Diseases</a> · <a href="/work/dossier-2-0-2026-11-08/">Dossier 2.0</a></p>
+      <p><a href="/course/">Course</a> · <a href="/#contact">Contact</a></p>
+    </div>
+  </div>
+  <div class="legal">© 2026 Sabre-Tek Limited. All rights reserved. · Computational research platform — not clinically validated; no regulatory approval.</div>
+<p style="max-width:1160px;margin:18px auto 0;text-align:center;font-size:13px;"><a href="/foundations/" style="color:inherit;text-decoration:underline;">Foundations and support organisations</a> — public signposting, not clinical advice. · <a href="/assurance/" style="color:inherit;text-decoration:underline;">Model assurance</a> — held-out evaluation, not clinical validation.</p></footer>
+</body>
+</html>
