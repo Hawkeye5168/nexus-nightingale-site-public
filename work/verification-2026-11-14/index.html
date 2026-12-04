@@ -46,10 +46,46 @@
   .warnbox{background:#FFF9EE;border:1px solid #F0D7A8;padding:14px 18px;margin:16px 0;max-width:88ch;}
   footer{padding:26px 24px;border-top:1px solid var(--slate);font-size:13px;color:var(--steel);}
   @media(max-width:800px){nav{padding:12px 18px}nav .links{display:none}.grid{grid-template-columns:repeat(2,1fr)}header{padding-top:64px}}
+
+.mobile-menu{display:none;}
+@media(max-width:820px){
+  nav{gap:10px;}
+  nav .links{display:none;}
+  .mobile-menu{display:block;margin-left:auto;max-width:46vw;padding:8px 26px 8px 10px;border:1px solid #D1D9E0;border-radius:8px;background:#fff;color:#173F5F;font:600 13px Arial,Helvetica,sans-serif;line-height:1.2;}
+}
+@media(max-width:820px){
+  table.src{display:block;width:100%;overflow-x:auto;}
+}
+@media(max-width:420px){
+  nav{padding:12px 16px;}
+  nav .brand{gap:8px;}
+  nav .brand img{height:34px;width:34px;}
+  nav .brand span{font-size:13px;letter-spacing:0.4px;}
+  nav .brand span i{display:none;}
+  .mobile-menu{flex:0 1 128px;max-width:128px;font-size:12px;padding:8px 22px 8px 8px;}
+}
+@media(max-width:360px){
+  .mobile-menu{max-width:105px;}
+  nav .brand span{font-size:12px;}
+}
 </style>
 </head>
 <body>
-<nav><a class="brand" href="/"><img src="/assets/logo-512.jpg" alt="Sabre-Tek">SABRE-TEK <span style="color:var(--steel)">/ NEXUS NIGHTINGALE</span></a><div class="links"><a href="/">Home</a><a href="/diseases/">Disease dossiers</a><a href="/work/orphan-rebuilds-2026-11-14/">Rebuild series</a><a href="/method/">Method</a><a href="/pipeline/">Pipeline</a></div></nav>
+<nav><a class="brand" href="/"><img src="/assets/logo-512.jpg" alt="Sabre-Tek">SABRE-TEK <span style="color:var(--steel)">/ NEXUS NIGHTINGALE</span></a><select class="mobile-menu" aria-label="Site menu" onchange="if(this.value) location.href=this.value;">
+<option value="">Menu</option>
+<option value="/">Home</option>
+<option value="/pipeline/">Pipeline</option>
+<option value="/method/">Method</option>
+<option value="/foundations/">Foundations</option>
+<option value="/assurance/">Assurance</option>
+<option value="/folding/">Fold Explorer</option>
+<option value="/diseases/">Diseases</option>
+<option value="/work/dossier-2-0-2026-11-08/">Dossier 2.0</option>
+<option value="/research-exchange/">Research Exchange</option>
+<option value="/course/">Course</option>
+<option value="/#contact">Contact</option>
+</select>
+<div class="links"><a href="/">Home</a><a href="/diseases/">Disease dossiers</a><a href="/work/orphan-rebuilds-2026-11-14/">Rebuild series</a><a href="/method/">Method</a><a href="/pipeline/">Pipeline</a></div></nav>
 <header><div class="wrap"><div class="kicker">Source verification update · 14 November 2026</div><h1>What we checked, and what we corrected.</h1><p class="sub">A source-level review of all eighteen disease dossiers: registry identifiers, OMIM entries, source links, structural constructs and named treatment labels. This is a research record, not a clinical validation.</p><div class="badges"><span class="badge ok">18 dossiers reviewed</span><span class="badge ok">544 source URLs checked</span><span class="badge ok">0 dead links after repair</span><span class="badge warn">Independent clinical review outstanding</span></div></div></header>
 <main><div class="wrap">
 

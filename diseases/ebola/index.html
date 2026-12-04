@@ -36,18 +36,54 @@
   .pager{display:flex;justify-content:space-between;gap:16px;border-top:1px solid var(--slate);padding-top:24px;margin-top:48px;flex-wrap:wrap}.pager a{font-size:14px;font-weight:700;color:var(--navy);border:1px solid var(--slate);border-radius:8px;padding:11px 16px;background:var(--white)}.pager a:hover{border-color:var(--navy);text-decoration:none}
   footer{background:var(--navy-deep);color:var(--slate);padding:44px 40px 30px}footer .fwrap{max-width:1060px;margin:0 auto;display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}footer p{font-size:13px;margin-bottom:6px}footer a{color:var(--cyan)}footer .legal{border-top:1px solid rgba(169,207,217,.2);margin-top:28px;padding-top:18px;max-width:1060px;margin-left:auto;margin-right:auto;font-size:12px;text-align:center}
   @media(max-width:820px){nav{padding:14px 20px}nav .links{display:none}header.dhero{padding:108px 18px 40px}main{padding:32px 18px 64px}.route{padding:22px}}
+
+.mobile-menu{display:none;}
+@media(max-width:820px){
+  nav{gap:10px;}
+  nav .links{display:none;}
+  .mobile-menu{display:block;margin-left:auto;max-width:46vw;padding:8px 26px 8px 10px;border:1px solid #D1D9E0;border-radius:8px;background:#fff;color:#173F5F;font:600 13px Arial,Helvetica,sans-serif;line-height:1.2;}
+}
+@media(max-width:820px){
+  table.src{display:block;width:100%;overflow-x:auto;}
+}
+@media(max-width:420px){
+  nav{padding:12px 16px;}
+  nav .brand{gap:8px;}
+  nav .brand img{height:34px;width:34px;}
+  nav .brand span{font-size:13px;letter-spacing:0.4px;}
+  nav .brand span i{display:none;}
+  .mobile-menu{flex:0 1 128px;max-width:128px;font-size:12px;padding:8px 22px 8px 8px;}
+}
+@media(max-width:360px){
+  .mobile-menu{max-width:105px;}
+  nav .brand span{font-size:12px;}
+}
 </style>
 </head>
 <body>
-<nav><a class="brand" href="/" style="text-decoration:none;"><img src="/assets/logo-512.jpg" width="40" height="40" alt="NEXUS NIGHTINGALE"><span><b>NEXUS</b> <i>NIGHTINGALE</i></span></a><div class="links"><a href="/">Home</a><a href="/pipeline/">Pipeline</a><a href="/diseases/">Diseases</a><a href="/method/">Method</a>
+<nav><a class="brand" href="/" style="text-decoration:none;"><img src="/assets/logo-512.jpg" width="40" height="40" alt="NEXUS NIGHTINGALE"><span><b>NEXUS</b> <i>NIGHTINGALE</i></span></a><select class="mobile-menu" aria-label="Site menu" onchange="if(this.value) location.href=this.value;">
+<option value="">Menu</option>
+<option value="/">Home</option>
+<option value="/pipeline/">Pipeline</option>
+<option value="/method/">Method</option>
+<option value="/foundations/">Foundations</option>
+<option value="/assurance/">Assurance</option>
+<option value="/folding/">Fold Explorer</option>
+<option value="/diseases/">Diseases</option>
+<option value="/work/dossier-2-0-2026-11-08/">Dossier 2.0</option>
+<option value="/research-exchange/">Research Exchange</option>
+<option value="/course/">Course</option>
+<option value="/#contact">Contact</option>
+</select>
+<div class="links"><a href="/">Home</a><a href="/pipeline/">Pipeline</a><a href="/diseases/">Diseases</a><a href="/method/">Method</a>
     <a href="/foundations/">Foundations</a>
     <a href="/assurance/">Assurance</a><a href="/course/">Course</a><a href="/#contact">Contact</a></div></nav>
 
-<header class="dhero"><div class="wrap"><div class="kicker">Public release · EBOLA-001 v1.4 · 20 November 2026</div><h1>Ebola Disease</h1><p class="sub">Bundibugyo virus · 2026 outbreak · no licensed BDBV vaccine or therapeutic</p><div class="badges"><span class="badge ok">Source-linked research release</span><span class="badge">BDBV</span><span class="badge">96 pages</span><span class="badge">47 sections</span><span class="badge">54 sources</span><span class="badge">40 claims</span></div></div></header>
+<header class="dhero"><div class="wrap"><div class="kicker">Public release · EBOLA-001 v1.4 · 20 November 2026</div><h1>Ebola Disease</h1><p class="sub">Bundibugyo virus · 2026 outbreak · no licensed BDBV vaccine or therapeutic</p><div class="badges"><span class="badge ok">Source-linked research release</span><span class="badge">BDBV</span><span class="badge">95 pages</span><span class="badge">47 sections</span><span class="badge">54 sources</span><span class="badge">40 claims</span></div></div></header>
 
 <main>
-<div style="background:#fff;border-left:4px solid #E0A94B;padding:14px 18px;margin:20px 0 28px;font-size:13.5px;color:#7A5B1E;"><strong>v2 review status.</strong> Internal review complete; external clinical review pending. This edition adds the external-review record, foundation-priority record, source ledger, access note, authorship/COI and evidence-synthesis statement. Full dossier: <strong>96 pages</strong>.</div>
-  <p class="note"><strong>Public release · 20 November 2026:</strong> EBOLA-001 v1.4, benchmark-grade. This is the public summary. The full 96-page dossier, claim ledger, red-team record and buyer versions are held privately and are not published on this site. Access is arranged directly. The next scheduled review is 15 February 2027.</p>
+<div style="background:#fff;border-left:4px solid #E0A94B;padding:14px 18px;margin:20px 0 28px;font-size:13.5px;color:#7A5B1E;"><strong>v2 review status.</strong> Internal review complete; external clinical review pending. This edition adds the external-review record, foundation-priority record, source ledger, access note, authorship/COI and evidence-synthesis statement. Full dossier: <strong>95 pages</strong>.</div>
+  <p class="note"><strong>Public release · 20 November 2026:</strong> EBOLA-001 v1.4, benchmark-grade. This is the public summary. The full 95-page dossier, claim ledger, red-team record and buyer versions are held privately and are not published on this site. Access is arranged directly. The next scheduled review is 15 February 2027.</p>
   <p class="note"><strong>Evidence preflight:</strong> before the dossier run, the evidence layer was loaded with the disease, gene/protein, structural, trial, countermeasure and diagnostic records used here. Every record carries a source URL; missing classes are shown as explicit gaps rather than explained away after the run.</p>
 
   <section class="block"><h2><span class="num">01</span>At a glance</h2><div class="glance">
@@ -59,7 +95,7 @@
     <div class="fact"><div class="k">EBOV products</div><div class="v">Ervebo · Inmazeb · Ebanga<small>Licensed for Zaire ebolavirus disease; not licensed for Bundibugyo virus disease</small></div></div>
     <div class="fact"><div class="k">Diagnostics</div><div class="v">First BDBV molecular test under WHO EUL<small>Listed 2 July 2026; an Emergency Use Listing is not a marketing authorisation</small></div></div>
     <div class="fact"><div class="k">Orphanet</div><div class="v"><a href="https://www.orpha.net/en/disease/detail/319218">ORPHA:319218</a> · Ebola haemorrhagic fever<small>Disease-level registry entry; not a BDBV-specific record and not a human gene association</small></div></div>
-    <div class="fact"><div class="k">Release</div><div class="v">EBOLA-001 v1.4<small>96 pages · 47 sections · 54 sources · 40 claims · 10 red-team items · 8 figures · 20 tables</small></div></div>
+    <div class="fact"><div class="k">Release</div><div class="v">EBOLA-001 v1.4<small>95 pages · 47 sections · 54 sources · 40 claims · 10 red-team items · 8 figures · 20 tables</small></div></div>
   </div></section>
 
   <section class="block"><h2><span class="num">02</span>What it is</h2>
