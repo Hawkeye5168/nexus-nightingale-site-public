@@ -1,0 +1,16 @@
+{
+  "manifest_version": "QEYNOS-EVIDENCE-1",
+  "notice": "SYNTHETIC DEMONSTRATION RELEASE. Not a real product. Not a real customer. Supplied as-is, no warranty, not a security product, not independently reviewed.",
+  "release": "acme-sensor-1.2.0",
+  "generated_utc": "2026-12-13T17:47:08Z",
+  "hash_algorithm": "SHA-512",
+  "root_sha512": "bad044db18f9b5c49938c6bb5115221fd5d58ba473098a71baba5fecfbe5ce425ebc52ff5b57480242d26bced6a6af8de860ad7ccec1fe15bc1fbb9005d6e07f",
+  "root_method": "SHA-512 over the newline-separated lines '<filename>:<sha512>', sorted by filename",
+  "artefacts": [
+    { "name": "CHANGELOG.txt", "bytes": 90, "sha512": "13e7c44601680111ee697ce2977cd67d5a600d2e739de957004f1cc2706dc6212a94c8b270c9fe22480814a67a1b891fdd02e5f53accba51e6112179ea5d50c9" },
+    { "name": "LICENCE.txt", "bytes": 91, "sha512": "73ffbebeda6912eb93e2ae95b6055dc6cb38452cb9360165ccebf01de53f0c46fe029b08ad0f772d5951e229cd8ff23e6c6a580b262634b12b4d6074ca81039c" },
+    { "name": "acme-sensor-1.2.0.bin", "bytes": 2048, "sha512": "16467ebca843e1f95a64cfd24a0fbdf5af90a9f141e67bfadc892082dff7d6761cb7627392de2bf0f39ac60bbcf2d8ca80f47cdc60cfdfebab11041be94487db" }
+  ],
+  "opinion": "SELF-ASSESSED",
+  "opinion_meaning": "Produced by the author of this release, not by an independent auditor. It means the manifest is internally consistent. It does not mean the software is secure."
+}

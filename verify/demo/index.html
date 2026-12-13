@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Watch an evidence record fail — Sabre-Tek</title>
+<meta name="description" content="A synthetic demonstration of release evidence: a signed manifest over released files, and what happens to it when one byte changes.">
+<style>
+:root{--navy:#173F5F;--navy-deep:#0E2A40;--offwhite:#F3F7F9;--cerulean:#76B5C5;--cyan:#A9CFD9;--slate:#D1D9E0}
+*{box-sizing:border-box}
+body{margin:0;background:var(--offwhite);color:var(--navy);
+font-family:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;line-height:1.6}
+.top{border-bottom:1px solid var(--slate);background:#fff}
+.top .in{max-width:900px;margin:0 auto;padding:14px 24px;display:flex;justify-content:space-between;align-items:center}
+.brand{font-weight:650;letter-spacing:.02em;color:var(--navy);text-decoration:none}
+.top a.back{font-size:14px;color:#3f647d;text-decoration:none}
+.top a.back:hover{color:var(--navy);text-decoration:underline}
+main{max-width:900px;margin:0 auto;padding:44px 24px 80px}
+.kicker{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--cerulean);font-weight:650;margin:0 0 10px}
+h1{font-size:clamp(26px,4vw,38px);line-height:1.15;margin:0 0 16px;letter-spacing:-.01em}
+.lede{font-size:17px;color:#2f536b;max-width:66ch;margin:0 0 26px}
+h2{font-size:19px;margin:38px 0 12px}
+.notice{border-left:3px solid var(--cerulean);background:#fff;padding:14px 18px;font-size:14px;color:#2f536b;margin:0 0 30px;max-width:70ch}
+.notice strong{color:var(--navy)}
+.panel{background:#fff;border:1px solid var(--slate);border-radius:6px;padding:20px 22px;margin:0 0 18px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-weight:600;color:#3f647d;font-size:12px;letter-spacing:.06em;text-transform:uppercase;
+padding:0 8px 8px 0;border-bottom:1px solid var(--slate)}
+td{padding:9px 8px 9px 0;border-bottom:1px solid #EDF2F5;vertical-align:top}
+tr:last-child td{border-bottom:none}
+code,.mono{font-family:ui-monospace,Consolas,"Courier New",monospace;font-size:12.5px;color:#2f536b;word-break:break-all}
+.hash{color:#3f647d}
+.badge{display:inline-block;padding:2px 9px;border-radius:10px;font-size:11.5px;font-weight:650;letter-spacing:.04em}
+.pass{background:#E4F3E8;color:#1F6B37}
+.fail{background:#FBE6E6;color:#A32A2A}
+.wait{background:#EFEFEF;color:#666}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0 6px}
+button{font:inherit;font-size:14.5px;padding:10px 18px;border-radius:5px;border:1px solid var(--navy);
+background:var(--navy);color:#fff;cursor:pointer;font-weight:550}
+button.ghost{background:#fff;color:var(--navy)}
+button:hover{opacity:.88}
+button:disabled{opacity:.45;cursor:default}
+.note{font-size:13px;color:#6b7f8d;margin:10px 0 0}
+pre{background:var(--navy-deep);color:#DCE8EF;padding:14px 16px;border-radius:5px;overflow-x:auto;
+font-family:ui-monospace,Consolas,monospace;font-size:12.5px;line-height:1.55;margin:12px 0 0}
+pre .c{color:#8FB6CC}
+.legal{border-top:1px solid var(--slate);margin-top:44px;padding-top:18px;font-size:12.5px;color:#6b7f8d;max-width:76ch}
+.legal strong{color:#3f647d}
+.status{font-size:14px;margin:14px 0 0;color:#2f536b;min-height:22px}
+</style>
+</head>
+<body>
+
+<div class="top"><div class="in">
+  <a class="brand" href="/">Sabre-Tek</a>
+  <a class="back" href="/verify/">← Check our work</a>
+</div></div>
+
+<main>
+  <p class="kicker">Demonstration</p>
+  <h1>Watch an evidence record fail</h1>
+  <p class="lede">A released software bundle, sealed. Every file is hashed, the hashes are bound into one
+  root, and the manifest was timestamped by a public authority. Below, your own browser recomputes the
+  hashes and checks them. Then change one byte and watch the record break.</p>
+
+  <div class="notice">
+    <strong>Synthetic demonstration release.</strong> Not a real product and not a real customer. This
+    page demonstrates one mechanism — that released bytes can be checked by a stranger without trusting
+    the supplier. It does <strong>not</strong> demonstrate that any software is secure, and it is not a
+    security product. No warranty. Not independently reviewed.
+  </div>
+
+  <h2>The sealed bundle</h2>
+  <div class="panel">
+    <table>
+      <thead><tr><th style="width:34%">File</th><th style="width:12%">Bytes</th><th>SHA-512 (expected)</th><th style="width:11%">Result</th></tr></thead>
+      <tbody id="rows"><tr><td colspan="4" class="note">Loading manifest…</td></tr></tbody>
+    </table>
+    <div class="btns">
+      <button id="verify">Verify all files</button>
+      <button id="tamper" class="ghost" disabled>Change one byte</button>
+      <button id="reset" class="ghost" disabled>Reset</button>
+    </div>
+    <p class="status" id="status"></p>
+  </div>
+
+  <h2>What the seal rests on</h2>
+  <div class="panel">
+    <table>
+      <tbody>
+        <tr><td style="width:30%"><strong>Root (SHA-512)</strong></td><td><code id="root" class="hash">—</code></td></tr>
+        <tr><td><strong>Timestamp authority</strong></td><td>DigiCert SHA512 RSA4096 Timestamp Responder 2026 1</td></tr>
+        <tr><td><strong>Timestamp serial</strong></td><td><code id="serial" class="hash">—</code></td></tr>
+        <tr><td><strong>Stamped at</strong></td><td id="stamped">—</td></tr>
+        <tr><td><strong>Opinion</strong></td><td><span class="badge wait" id="opinion">—</span></td></tr>
+      </tbody>
+    </table>
+    <p class="note">The timestamp is an RFC 3161 token. It proves the manifest existed, unaltered, at that
+    moment — and nothing else. You can check it yourself without trusting this page, using the command below.</p>
+    <pre><span class="c"># fetch the bundle, then verify the token against DigiCert's root</span>
+curl -O https://sabretek.ltd/verify/demo/MANIFEST.json
+curl -O https://sabretek.ltd/verify/demo/MANIFEST.json.tsr
+curl -O https://cacerts.digicert.com/DigiCertTrustedRootG4.crt
+openssl x509 -inform DER -in DigiCertTrustedRootG4.crt -out root.pem
+openssl ts -verify -in MANIFEST.json.tsr -data MANIFEST.json -CAfile root.pem
+<span class="c"># expect: Verification: OK</span></pre>
+  </div>
+
+  <div class="legal">
+    <p><strong>What this page is.</strong> A demonstration of a release-evidence mechanism, produced by
+    Sabre-Tek Limited (company no. 16905330). The bundle named <em>acme-sensor-1.2.0</em> is fictitious and
+    was generated for this page.</p>
+    <p><strong>What it is not.</strong> Not a security product. Not an audit, attestation or certification.
+    Not evidence that any software is free of defects, vulnerabilities or side channels. The opinion shown
+    is <em>self-assessed</em>: it means the record is internally consistent, as judged by its author — not by
+    an independent practitioner.</p>
+    <p><strong>No warranty.</strong> Provided as-is, without warranty of any kind. Nothing here is advice.
+    Nothing third parties do in reliance on it is our responsibility.</p>
+  </div>
+</main>
+
+<script>
+(function () {
+  "use strict";
+  const BASE = "";
+  const rowsEl = document.getElementById("rows");
+  const statusEl = document.getElementById("status");
+  const verifyBtn = document.getElementById("verify");
+  const tamperBtn = document.getElementById("tamper");
+  const resetBtn = document.getElementById("reset");
+
+  let manifest = null;
+  const cache = new Map();
+
+  function hex(buf) {
+    return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
+  }
+  async function sha512(buf) {
+    return hex(await crypto.subtle.digest("SHA-512", buf));
+  }
+  function short(h, n) { return h.slice(0, n || 24) + "…"; }
+
+  function setStatus(msg) { statusEl.textContent = msg; }
+
+  function row(name, bytes, hash) {
+    return `<tr data-name="${name}">
+      <td><code>${name}</code></td>
+      <td class="hash">${bytes}</td>
+      <td><code class="hash" data-hash>${short(hash, 28)}</code></td>
+      <td><span class="badge wait" data-badge>—</span></td>
+    </tr>`;
+  }
+
+  async function fetchBytes(name) {
+    if (cache.has(name)) return cache.get(name);
+    const r = await fetch(BASE + name, { cache: "no-store" });
+    if (!r.ok) throw new Error(name + " returned HTTP " + r.status);
+    const b = await r.arrayBuffer();
+    cache.set(name, b);
+    return b;
+  }
+
+  function badge(tr, state) {
+    const b = tr.querySelector("[data-badge]");
+    b.className = "badge " + state;
+    b.textContent = state === "pass" ? "MATCH" : state === "fail" ? "CHANGED" : "—";
+  }
+
+  async function verifyAll() {
+    verifyBtn.disabled = true;
+    setStatus("Recomputing SHA-512 in your browser…");
+    let ok = 0, bad = 0;
+    for (const a of manifest.artefacts) {
+      const tr = rowsEl.querySelector(`tr[data-name="${a.name}"]`);
+      try {
+        const buf = await fetchBytes(a.name);
+        const h = await sha512(buf);
+        const match = h === a.sha512;
+        tr.querySelector("[data-hash]").textContent = short(h, 28);
+        badge(tr, match ? "pass" : "fail");
+        match ? ok++ : bad++;
+      } catch (e) {
+        badge(tr, "fail");
+        tr.querySelector("[data-hash]").textContent = "unavailable";
+        bad++;
+      }
+    }
+    verifyBtn.disabled = false;
+    tamperBtn.disabled = false;
+    setStatus(bad === 0
+      ? `All ${ok} files match the manifest. The seal holds.`
+      : `${bad} file(s) do not match the manifest. The seal is broken.`);
+  }
+
+  async function tamper() {
+    // Local simulation only: the byte is changed in memory, nothing on the server is touched.
+    const name = "acme-sensor-1.2.0.bin";
+    const original = await fetchBytes(name);
+    const copy = new Uint8Array(original.slice(0));
+    copy[Math.floor(copy.length / 2)] ^= 0xFF;
+    const h = await sha512(copy.buffer);
+    const tr = rowsEl.querySelector(`tr[data-name="${name}"]`);
+    tr.querySelector("[data-hash]").textContent = short(h, 28);
+    badge(tr, "fail");
+    setStatus(`One byte of ${name} was changed in this browser's memory. Its hash is now different, so it no longer matches the manifest — and the root no longer matches either. Nothing on the server changed.`);
+    tamperBtn.disabled = true;
+    resetBtn.disabled = false;
+  }
+
+  async function reset() {
+    cache.delete("acme-sensor-1.2.0.bin");
+    setStatus("");
+    await verifyAll();
+    resetBtn.disabled = true;
+  }
+
+  async function root() {
+    const lines = manifest.artefacts
+      .map(a => a.name + ":" + a.sha512)
+      .sort()
+      .join("\n") + "\n";
+    const buf = new TextEncoder().encode(lines);
+    const h = await sha512(buf);
+    const el = document.getElementById("root");
+    el.textContent = short(h, 40);
+    el.title = h;
+    el.style.color = h === manifest.root_sha512 ? "#1F6B37" : "#A32A2A";
+    el.textContent += h === manifest.root_sha512 ? "  root verified" : "  ROOT MISMATCH";
+  }
+
+  async function init() {
+    if (!window.crypto || !crypto.subtle) {
+      rowsEl.innerHTML = '<tr><td colspan="4" class="note">This page needs a secure (https) connection to compute hashes in your browser.</td></tr>';
+      return;
+    }
+    try {
+      const r = await fetch("MANIFEST.json", { cache: "no-store" });
+      manifest = await r.json();
+    } catch (e) {
+      rowsEl.innerHTML = '<tr><td colspan="4" class="note">Could not load the manifest.</td></tr>';
+      return;
+    }
+    rowsEl.innerHTML = manifest.artefacts.map(a => row(a.name, a.bytes, a.sha512)).join("");
+    document.getElementById("serial").textContent = "0x12B06776401FC15A51BF914CB7159345";
+    document.getElementById("stamped").textContent = "13 December 2026, 17:47:20 GMT";
+    const op = document.getElementById("opinion");
+    op.textContent = manifest.opinion || "SELF-ASSESSED";
+    op.className = "badge pass";
+    await root();
+    verifyBtn.addEventListener("click", verifyAll);
+    tamperBtn.addEventListener("click", tamper);
+    resetBtn.addEventListener("click", reset);
+    await verifyAll();
+  }
+  init();
+})();
+</script>
+</body>
+</html>

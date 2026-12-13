@@ -1,0 +1,2 @@
+1.2.0  2026-12-04  synthetic changelog entry
+1.1.0  2026-11-30  synthetic changelog entry
