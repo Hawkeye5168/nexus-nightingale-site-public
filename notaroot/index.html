@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Notaroot — the receipt for your software</title>
+<meta name="description" content="Download the verification kit, run two commands, and confirm for yourself that the release is what it claims to be and existed when it says it did. No trust required.">
+<link rel="canonical" href="https://sabretek.ltd/verify/">
+<meta name="theme-color" content="#173F5F">
+<link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/assets/favicon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<style>
+:root{--navy:#173F5F;--navy-deep:#0E2A40;--steel:#41789B;--cerulean:#76B5C5;--cyan:#A9CFD9;--slate:#D1D9E0;--offwhite:#F3F7F9;--white:#fff;--warning:#E0A94B}
+*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
+body{font-family:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;color:var(--navy);background:var(--offwhite);line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:var(--cerulean);text-decoration:none}a:hover{text-decoration:underline}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:14px 40px;background:rgba(243,247,249,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--slate)}
+nav .brand{display:flex;align-items:center;gap:12px;font-weight:700;letter-spacing:1px}nav .brand img{height:40px;width:40px;border-radius:50%;object-fit:cover}nav .brand b{color:var(--navy)}nav .brand i{font-style:normal;color:var(--steel)}
+nav .links{display:flex;gap:18px;font-size:13px}nav .links a{color:var(--navy);font-weight:600}nav .links a.here{color:var(--steel)}
+header.hero{min-height:46vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:150px 24px 58px;background:linear-gradient(180deg,var(--offwhite),#E7EEF2);position:relative;overflow:hidden}
+header.hero:before{content:"";position:absolute;inset:0;background-image:url('/assets/art/net-1crn.svg');background-repeat:no-repeat;background-size:520px;background-position:left -160px top -120px;opacity:.55;pointer-events:none}
+header.hero:after{content:"";position:absolute;inset:0;background-image:url('/assets/art/net-1m17.svg');background-repeat:no-repeat;background-size:540px;background-position:right -180px bottom -160px;opacity:.45;pointer-events:none}
+header.hero .inner{position:relative;z-index:1;max-width:900px}.kicker{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--steel);font-weight:700;margin-bottom:18px}
+h1{font-size:clamp(34px,5vw,58px);line-height:1.08;font-weight:800;letter-spacing:-.02em;margin-bottom:18px}header.hero p{font-size:19px;color:var(--steel);max-width:780px;margin:0 auto}
+main{max-width:1050px;margin:0 auto;padding:20px 24px 76px}
+.scope{background:var(--white);border-left:4px solid var(--warning);padding:16px 18px;margin:0 0 30px;color:var(--steel);font-size:14px;border-radius:0 8px 8px 0;box-shadow:0 4px 18px rgba(23,63,95,.05)}.scope b{color:var(--navy)}
+.outcome{background:var(--white);border:1px solid var(--slate);border-radius:12px;padding:28px;margin:22px 0;box-shadow:0 6px 20px rgba(23,63,95,.05)}
+.outcome h2{font-size:27px;line-height:1.2;margin-bottom:10px}.outcome h3{font-size:18px;line-height:1.25;margin:20px 0 6px}.outcome p{font-size:15.5px;color:#3f647d;margin-bottom:11px}.outcome ul,.outcome ol{margin:8px 0 12px 22px;font-size:15px;color:#3f647d}.outcome li{margin:5px 0}
+.method-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin:18px 0 4px}
+.method-card{background:var(--white);border:1px solid var(--slate);border-radius:12px;padding:22px;box-shadow:0 6px 20px rgba(23,63,95,.05)}
+.method-card .n{font-size:11px;letter-spacing:1.3px;text-transform:uppercase;color:var(--steel);font-weight:700;margin-bottom:7px}.method-card h3{font-size:19px;line-height:1.25;margin-bottom:7px}.method-card p{font-size:14.5px;color:#3f647d;margin-bottom:0}
+.table-wrap{width:100%;overflow-x:auto;margin:14px 0 18px;border:1px solid var(--slate);border-radius:8px}
+.data-table{width:100%;border-collapse:collapse;font-size:13px;line-height:1.35;background:#fff}
+.data-table th{background:var(--navy);color:#fff;text-align:left;padding:9px 10px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+.data-table td{padding:9px 10px;border-bottom:1px solid var(--slate);vertical-align:top;color:#2f536b}
+.data-table tr:last-child td{border-bottom:0}.data-table td strong{color:var(--navy)}
+.note{background:#FFF8E8;border:1px solid #E9D6A6;border-radius:10px;padding:16px 18px;color:#6b5520;font-size:14px;margin:20px 0}
+.quote{border-left:4px solid var(--cerulean);padding:4px 0 4px 18px;margin:18px 0;color:var(--navy);font-size:17px;font-weight:600}
+footer{background:var(--navy-deep);color:var(--slate);padding:52px 40px 34px}footer .fwrap{max-width:1050px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr;gap:36px}footer h4{color:var(--white);margin-bottom:12px;font-size:15px}footer p{font-size:13.5px;margin-bottom:8px}footer a{color:var(--cyan)}footer .legal{border-top:1px solid rgba(169,207,217,.2);margin-top:34px;padding-top:18px;text-align:center;font-size:12.5px;max-width:1050px;margin-left:auto;margin-right:auto}
+@media(max-width:820px){nav{padding:14px 20px}nav .links{display:none}header.hero{padding:120px 20px 44px}main{padding:16px 18px 56px}.method-grid{grid-template-columns:1fr}footer{padding:40px 20px 28px}footer .fwrap{grid-template-columns:1fr}}
+
+.mobile-menu{display:none;}
+@media(max-width:820px){
+  nav{gap:10px;}
+  nav .links{display:none;}
+  .mobile-menu{display:block;margin-left:auto;max-width:46vw;padding:8px 26px 8px 10px;border:1px solid #D1D9E0;border-radius:8px;background:#fff;color:#173F5F;font:600 13px Arial,Helvetica,sans-serif;line-height:1.2;}
+}
+@media(max-width:820px){
+  table.src{display:block;width:100%;overflow-x:auto;}
+}
+@media(max-width:420px){
+  nav{padding:12px 16px;}
+  nav .brand{gap:8px;}
+  nav .brand img{height:34px;width:34px;}
+  nav .brand span{font-size:13px;letter-spacing:0.4px;}
+  nav .brand span i{display:none;}
+  .mobile-menu{flex:0 1 128px;max-width:128px;font-size:12px;padding:8px 22px 8px 8px;}
+}
+@media(max-width:360px){
+  .mobile-menu{max-width:105px;}
+  nav .brand span{font-size:12px;}
+}
+.transcript h2{margin:22px 0 6px;font-size:17px}.transcript p{font-size:15px;line-height:1.65;margin:0 0 10px;color:#2f536b}</style>
+</head>
+<body>
+<nav>
+  <a class="brand" href="/" style="text-decoration:none">
+    <img src="/assets/logo-512.jpg" width="40" height="40" alt="NEXUS NIGHTINGALE">
+    <span><b>NEXUS</b> <i>NIGHTINGALE</i></span>
+  </a>
+  <select class="mobile-menu" aria-label="Site menu" onchange="if(this.value) location.href=this.value;">
+<option value="">Menu</option>
+<option value="/">Home</option>
+<option value="/pipeline/">Pipeline</option>
+<option value="/method/">Method</option>
+<option value="/foundations/">Foundations</option>
+<option value="/assurance/">Assurance</option>
+<option value="/folding/">Fold Explorer</option>
+<option value="/quantum-nexus/">Quantum Nexus</option>
+<option value="/diseases/">Diseases</option>
+<option value="/work/dossier-2-0-2026-11-08/">Dossier 2.0</option>
+<option value="/research-exchange/">Research Exchange</option>
+  <option value="/verify/">Verify</option>
+  <option value="/course/">Course</option>
+<option value="/#contact">Contact</option>
+</select>
+<div class="links">
+    <a href="/">Home</a>
+    <a href="/pipeline/">Pipeline</a>
+    <a href="/diseases/">Diseases</a>
+    <a href="/work/dossier-2-0-2026-11-08/">Dossier 2.0</a>
+    <a href="/method/">Method</a>
+    <a href="/foundations/">Foundations</a>
+    <a href="/assurance/">Assurance</a>
+      <a href="/verify/" class="here">Verify</a>
+    <a href="/course/">Course</a>
+    <a href="/quantum-nexus/">Quantum Nexus</a>
+    <a href="/#contact">Contact</a>
+  </div>
+</nav>
+<header class="hero">
+  <div class="inner">
+    <div class="kicker">Notaroot · Listen</div>
+    <h1>The receipt for your software</h1>
+    <p>A plain-English explanation, in ten minutes, of what Notaroot records — and what it refuses to claim. No jargon, no sales pitch, and the demonstration included.</p>
+  </div>
+</header>
+
+
+  <main>
+    <div class="scope"><b>Listen.</b> A plain-English explanation of what Notaroot is, what it records, and what it does not claim. About ten and a half minutes. The voice is synthetic.</div>
+
+    <div style="margin:22px 0 8px">
+      <audio controls preload="metadata" style="width:100%;max-width:720px" src="/notaroot/audio/notaroot-episode.mp3">
+        Your browser does not support audio playback.
+        <a href="/notaroot/audio/notaroot-episode.mp3">Download the episode</a>.
+      </audio>
+    </div>
+    <p style="font-size:13.5px;color:#6b7f8d;margin:0 0 6px">
+      10:35 &middot; narrated by a synthetic voice &middot;
+      <a href="/notaroot/audio/notaroot-episode.mp3" download>Download MP3</a> &middot;
+      <a href="/notaroot/transcripts/notaroot-transcript.md" download>Download transcript</a>
+    </p>
+
+    <article class="outcome" style="margin-top:28px">
+      <h2>What you are about to hear</h2>
+      <p>Why software needs a receipt, what a fingerprint and a notary actually do, the sixty-second demonstration where one byte breaks the record, and the part most vendors skip: the list of things this does not prove.</p>
+      <p><a href="/verify/demo/" style="color:#173F5F;font-weight:600">Run the demonstration yourself &rarr;</a></p>
+    </article>
+
+    <article class="outcome" style="margin-top:26px">
+      <h2>Transcript</h2>
+      <div class="transcript">
+<h2>Cold open</h2>
+<p>Imagine you post something important. Not an email — a physical parcel. A contract, say, or a set of drawings.</p>
+<p>You put it in a box. You seal the box. And then you do something that people have done for hundreds of years: you stamp the seal with wax, and you press your ring into it, and you write the date on the outside.</p>
+<p>Now the person receiving it can see three separate things. That the box hasn't been opened. That it came from you, because that's your ring in the wax. And roughly when it left your hands.</p>
+<p>Three different questions. Three different proofs. And none of them tells you whether the drawings inside are any good. That's a different question entirely, and no amount of wax answers it.</p>
+<p>Software has exactly the same problem, and almost nobody solves it.</p>
+<h2>The problem</h2>
+<p>You build software. You release version four point two. It goes out to customers, it goes onto devices, it goes into the world.</p>
+<p>A year passes. Maybe three years. And then someone asks a simple question.</p>
+<p>Is this the build that shipped? Or: can you prove that what's running now is what you signed off?</p>
+<p>If you're a small company, the honest answer is usually a shrug. You have a policy document. You have a ticket in a system. You have someone's memory. You might have a spreadsheet that says "released on the fourteenth".</p>
+<p>None of those is evidence. They are records of what people intended. And they're easy to change — deliberately or by accident.</p>
+<p>This matters more than it used to, because in the UK, if you make a connected product, you're now required to keep security information about it for ten years. In Europe, similar rules are arriving in stages over the next two years. Ten years is a long time to keep a spreadsheet honest.</p>
+<p>So the question isn't "do you have a process". It's "can you show me".</p>
+<h2>Three questions, three proofs</h2>
+<p>Let's go back to the parcel, because the parcel gets it right.</p>
+<p><strong>First: what's inside, and has it changed?</strong> The wax seal answers that. If someone breaks it, you can see.</p>
+<p><strong>Second: who sent it?</strong> The ring pressed into the wax answers that. It's your mark, not a stranger's.</p>
+<p><strong>Third: when?</strong> The date stamp answers that — and crucially, it's applied by someone independent, so you can't backdate it later.</p>
+<p>Notaroot does all three, for software, using the same three ideas.</p>
+<h2>How it works, without the maths</h2>
+<p>When you release software, you have a pile of files. Notaroot takes every single file and works out a <strong>fingerprint</strong> for it.</p>
+<p>Think of it as a fingerprint rather than a hash, because that's what it behaves like. It's a short string of characters, and it's produced from the contents of the file. Change one letter, one comma, one byte, anywhere in that file, and the fingerprint comes out completely different. Not slightly different — completely.</p>
+<p>That's the first proof. What's inside, and has it changed.</p>
+<p>Then Notaroot takes all of those individual fingerprints and combines them into one single fingerprint for the whole release. One number that represents everything you shipped. It's called the <strong>root</strong>, and it's the heart of the product. Notaroot. The name is literal.</p>
+<p>Then it <strong>signs</strong> that root. Signing is the modern version of the wax seal: it's a mathematical mark that only your company can make, and anyone can check. If someone else produces a release and claims it's yours, the signature won't match.</p>
+<p>That's the second proof. Who.</p>
+<p>Then — and this is the part most tools skip — Notaroot takes that signed root to an <strong>independent authority</strong> and has it <strong>notarised</strong>. A timestamping authority. A separate organisation, with no interest in your business, that signs a statement saying: this exact thing existed at this exact moment.</p>
+<p>That's the third proof. When. And because the authority is independent, you can't change your mind about it later. No backdating, no quietly re-issuing, no "we always said it was Tuesday".</p>
+<h2>The bit that sells it</h2>
+<p>Here's the thing that makes this land with people. It takes about sixty seconds to show.</p>
+<p>On our website there's a demonstration. It's a pretend release — three files, nothing real — and the browser checks all three fingerprints and says they match. Green ticks.</p>
+<p>Then you click a button, and it changes one single byte. One byte, in the browser's memory. Nothing on the server changes at all.</p>
+<p>And the record breaks. The fingerprint is now different. The root no longer matches. The page tells you, plainly, that this is not the release the record describes.</p>
+<p>That's the whole product in one click. Not "trust our software". Watch it fail, on demand.</p>
+<h2>What it does not do</h2>
+<p>Now the important part, and I want to be careful here, because this is where companies like ours usually start exaggerating.</p>
+<p>Notaroot does not tell you whether your software is secure. It doesn't look for bugs. It doesn't test anything. It doesn't prove the code is correct, or well written, or free from vulnerabilities.</p>
+<p>It doesn't prove your build was reproducible. It doesn't prove a regulator has approved anything. And it does not make you compliant with any law.</p>
+<p>What it does is narrower, and worth more than it sounds: it proves that a specific set of files was released, that they haven't changed since, that they came from your key, and that they existed at a particular moment.</p>
+<p>That's it. That's the claim. And it's a claim that can be checked by a stranger, which is why it's worth something.</p>
+<p>If a supplier tells you their tool proves your software is safe — ask them who audited it. Ours doesn't make that claim, and we'd rather say so now than have you find out later.</p>
+<h2>Who this is for</h2>
+<p>Mostly, small manufacturers. The company with thirty people making a connected device — a heating control, an alarm, a charger, a sensor. They've been told they need to keep evidence. They've read the guidance. And they've discovered that the guidance tells you what to keep, and not how to keep it in a way that survives being questioned.</p>
+<p>It's also for software companies whose customers have started asking awkward questions. The procurement questionnaire that says: can you demonstrate control over your build process? That question is much easier to answer with a page the customer can check themselves than with a paragraph of reassurance.</p>
+<h2>Even if we disappear</h2>
+<p>There's one more thing, and it's the bit that decides whether this is a real record or just a nice idea.</p>
+<p>The checking doesn't need us.</p>
+<p>Every release comes with a small kit: the checking tool, the public key, and a page of instructions. That kit runs offline. No internet connection, no account, no call to our servers. Anyone holding it can check any release we ever made, and they can do it in ten years, when this company might not exist, when I might not be here, when nobody remembers who made it.</p>
+<p>That's deliberate. A record that depends on the company that made it isn't a record — it's a promise. And promises expire.</p>
+<h2>Withdrawing a release</h2>
+<p>One more small thing, because real software has a life after it ships.</p>
+<p>Sometimes a release turns out to be wrong. A bug, a security problem, a mistake. It has to be withdrawn.</p>
+<p>Notaroot keeps a revocation record: a note that says this release still stands, or this one has been withdrawn. And when someone checks a release, that note is checked at the same time.</p>
+<p>So the record doesn't just say "this shipped on the fourteenth". It says "this shipped on the fourteenth, and it still stands" — or "it shipped, and it has since been withdrawn". Those are different answers, and a customer deserves the true one.</p>
+<h2>The closing</h2>
+<p>So. Notaroot. A fingerprint for every file, one root for the release, your signature on the root, and an independent authority's stamp on the time.</p>
+<p>The receipt for your software. Something you can hand to a customer, a distributor, or an auditor in five years' time, and say: here, check it yourself. You don't have to trust me. You don't have to trust anything I've told you in this recording.</p>
+<p>That's the point. The whole point. If you have to trust us, we've failed.</p>
+<p><em>Notaroot is a product of Sabre-Tek Limited, registered in England and Wales, company number one six nine zero five three three zero. This recording describes a tool for recording releases. It is not security advice, it is not a certification, and it is not a statement that any software is safe. Find the demonstration at sabretek dot ltd, forward slash verify, forward slash demo.</em></p>
+      </div>
+    </article>
+
+    <p style="font-size:12.5px;color:#7a8b96;margin-top:26px;border-top:1px solid #D1D9E0;padding-top:12px">
+      Notaroot is a product of Sabre-Tek Limited, registered in England and Wales, company no. 16905330.
+      This recording describes a tool for recording releases. It is not security advice, not a certification,
+      and not a statement that any software is safe. The voice is synthetic and no living person was imitated.
+    </p>
+  </main>
+<footer>
+  <div class="fwrap">
+    <div>
+      <h4>NEXUS NIGHTINGALE</h4>
+      <p>A sovereign therapeutic pipeline — protein folding, molecule design and an evidence chain, producing source-linked research dossiers.</p>
+      <p>A Sabre-Tek Limited program.</p>
+    </div>
+    <div>
+      <h4>Explore</h4>
+      <p><a href="/">Home</a> · <a href="/pipeline/">Pipeline</a></p>
+      <p><a href="/diseases/">Diseases</a> · <a href="/work/dossier-2-0-2026-11-08/">Dossier 2.0</a></p>
+      <p><a href="/course/">Course</a> · <a href="/#contact">Contact</a></p>
+    </div>
+  </div>
+  <div class="legal">© 2026 Sabre-Tek Limited. All rights reserved. · Computational research platform — not clinically validated; no regulatory approval.</div>
+<p style="max-width:1160px;margin:18px auto 0;text-align:center;font-size:13px;"><a href="/foundations/" style="color:inherit;text-decoration:underline;">Foundations and support organisations</a> — public signposting, not clinical advice. · <a href="/assurance/" style="color:inherit;text-decoration:underline;">Model assurance</a> — held-out evaluation, not clinical validation.</p><p style="max-width:1160px;margin:18px auto 0;text-align:center;font-size:13px;">Sabre-Tek Limited · Registered in England and Wales, company no. 16905330 · Registered office: 75 Balfour Road, Bentley, Doncaster, DN5 0NW · <a href="/privacy/">Privacy</a></p>
+</footer>
+</body>
+</html>
