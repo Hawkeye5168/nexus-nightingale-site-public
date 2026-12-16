@@ -265,6 +265,23 @@
   .mobile-menu{max-width:105px;}
   nav .brand span{font-size:12px;}
 }
+
+  /* nav: keep one line on laptops — nine secondary links live in the More menu */
+  nav .links{flex-wrap:nowrap; align-items:center;}
+  nav .more{position:relative;}
+  nav .more summary{list-style:none; cursor:pointer; color:var(--navy); font-weight:600; padding:0 2px;}
+  nav .more summary::-webkit-details-marker{display:none;}
+  nav .more summary::after{content:""; display:inline-block; width:0; height:0; margin-left:6px;
+    border-left:4px solid transparent; border-right:4px solid transparent;
+    border-top:5px solid var(--steel); vertical-align:middle;}
+  nav .more[open] summary::after{border-top-color:var(--cerulean);}
+  nav .more[open] summary{color:var(--cerulean);}
+  nav .more .menu{position:absolute; right:0; top:calc(100% + 10px); background:var(--white);
+    border:1px solid var(--slate); border-radius:10px; padding:8px; min-width:212px;
+    box-shadow:0 14px 30px rgba(23,63,95,0.16); display:grid; gap:2px; z-index:60;}
+  nav .more .menu a{padding:8px 10px; border-radius:6px; color:var(--navy); font-weight:600;
+    text-decoration:none; white-space:nowrap;}
+  nav .more .menu a:hover{background:var(--offwhite); color:var(--cerulean);}
 </style>
 </head>
 <body>
@@ -291,21 +308,26 @@
 </select>
 <div class="links">
     <a href="#pipeline">Pipeline</a>
-    <a href="#how">How it works</a>
-    <a href="/pipeline/">Architecture</a>
     <a href="/method/">Method</a>
-    <a href="/foundations/">Foundations</a>
     <a href="/assurance/">Assurance</a>
     <a href="/verify/">Verify</a>
-    <a href="/quantum-nexus/">Quantum Nexus</a>
-    <a href="#example">Example</a>
     <a href="#diseases">Diseases</a>
-    <a href="#verification">Source checks</a>
-    <a href="#technology">Technology</a>
-    <a href="/work/dossier-2-0-2026-11-08/">Dossier 2.0</a>
-    <a href="/research-exchange/">Exchange</a>
     <a href="/course/">Course</a>
     <a href="#contact">Contact</a>
+    <details class="more">
+      <summary>More</summary>
+      <div class="menu">
+        <a href="#how" onclick="this.closest('details').removeAttribute('open')">How it works</a>
+        <a href="/pipeline/" onclick="this.closest('details').removeAttribute('open')">Architecture</a>
+        <a href="/foundations/" onclick="this.closest('details').removeAttribute('open')">Foundations</a>
+        <a href="/quantum-nexus/" onclick="this.closest('details').removeAttribute('open')">Quantum Nexus</a>
+        <a href="#example" onclick="this.closest('details').removeAttribute('open')">Example</a>
+        <a href="#verification" onclick="this.closest('details').removeAttribute('open')">Source checks</a>
+        <a href="#technology" onclick="this.closest('details').removeAttribute('open')">Technology</a>
+        <a href="/work/dossier-2-0-2026-11-08/" onclick="this.closest('details').removeAttribute('open')">Dossier 2.0</a>
+        <a href="/research-exchange/" onclick="this.closest('details').removeAttribute('open')">Exchange</a>
+      </div>
+    </details>
   </div>
 </nav>
 
